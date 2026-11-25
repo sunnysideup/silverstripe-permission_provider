@@ -34,7 +34,7 @@ class PermissionProviderBuildTask extends BuildTask
         $this->createDefaultPermissions($output);
         $this->deletePermissionsNoLongerRequired($output);
         $this->removeObsoletePermissionCodeRoles($output);
-        $output->writeln('All permissions aligned');
+        $output->writeln('    All permissions aligned');
         
         return Command::SUCCESS;
     }
@@ -62,7 +62,7 @@ class PermissionProviderBuildTask extends BuildTask
             $permissions = Permission::get();
             foreach ($permissions as $permission) {
                 if (isset($this->_permissions[$permission->Code]) && 0 === $permission->Arg && 1 === $permission->Type) {
-                    $output->writeln('Deleting double permission with code: ' . $permission->Code);
+                    $output->writeln('    Deleting double permission with code: ' . $permission->Code);
                     $permission->delete();
                 }
             }
@@ -76,7 +76,7 @@ class PermissionProviderBuildTask extends BuildTask
         foreach ($list as $code) {
             foreach ($list as $code) {
                 if (! isset($codes[$code->Code])) {
-                    $output->writeln('Deleting obsolete permission code role with code: ' . $code->Code);
+                    $output->writeln('    Deleting obsolete permission code role with code: ' . $code->Code);
                     $code->delete();
                 }
             }
