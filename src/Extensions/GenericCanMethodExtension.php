@@ -24,10 +24,7 @@ class GenericCanMethodExtension extends Extension
         }
         $extendedMethodName = 'can'.$methodName . 'Extended';
         $outcome = $owner->hasMethod($extendedMethodName) ? $owner->$extendedMethodName() : null;
-        if ($outcome !== null) {
-            return $outcome;
-        }
-        return null;
+        return $outcome;
     }
 
     public function canCreate($member = null, $context = [])
@@ -70,11 +67,7 @@ class GenericCanMethodExtension extends Extension
     {
         $owner = $this->getOwner();
         if ($owner->canEdit($member)) {
-            if ($owner->genericCanMethod('publish', $member)) {
-                return true;
-            } else {
-                return false;
-            }
+            return (bool) $owner->genericCanMethod('publish', $member);
         }
         return null;
     }
@@ -83,11 +76,7 @@ class GenericCanMethodExtension extends Extension
     {
         $owner = $this->getOwner();
         if ($owner->canEdit($member)) {
-            if ($owner->genericCanMethod('unpublish', $member)) {
-                return true;
-            } else {
-                return false;
-            }
+            return (bool) $owner->genericCanMethod('unpublish', $member);
         }
         return null;
     }

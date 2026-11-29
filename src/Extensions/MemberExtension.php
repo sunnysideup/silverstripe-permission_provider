@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\PermissionProvider\Extensions;
 
+use SilverStripe\Forms\FormField;
 use SilverStripe\Core\Extension;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Security\Member;
@@ -32,7 +33,7 @@ class MemberExtension extends Extension
 
     public function updateCMSFields(FieldList $fields)
     {
-        if ($fields->fieldByName('Root.Main.IsPermissionProviderCreated') || $fields->dataFieldByName('IsPermissionProviderCreated')) {
+        if ($fields->fieldByName('Root.Main.IsPermissionProviderCreated') instanceof FormField || $fields->dataFieldByName('IsPermissionProviderCreated') instanceof FormField) {
             $fields->removeByName('IsPermissionProviderCreated');
         }
     }
