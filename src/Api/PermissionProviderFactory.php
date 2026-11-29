@@ -290,6 +290,7 @@ class PermissionProviderFactory implements PermissionProvider
         $this->validatePermissionCodes();
         return $this;
     }
+
     public function setRemoveUnlistedPermissions(bool $b): PermissionProviderFactory
     {
         $this->removeUnlistedPermissions = $b;
@@ -470,7 +471,7 @@ class PermissionProviderFactory implements PermissionProvider
         }
 
         $groupCodes = array_filter($groupCodes);
-        if ($groupCodes !== [] && $this->group && $this->group->ID) {
+        if ($groupCodes !== [] && $this->group instanceof Group && $this->group->ID) {
             $doubleGroups = Group::get()
                 ->filter(['Code' => $groupCodes])
                 ->exclude(['ID' => (int) $this->group->ID]);
@@ -617,6 +618,7 @@ class PermissionProviderFactory implements PermissionProvider
             }
         }
     }
+
     /**
      * remove PermissionRoleCode entries on this role that are no longer
      * listed in $this->permissionArray.
@@ -654,6 +656,7 @@ class PermissionProviderFactory implements PermissionProvider
             $permissionRoleCodeObject->delete();
         }
     }
+
     protected function addRoleToGroup()
     {
         $this->addRoleToGroupInner();
@@ -669,7 +672,7 @@ class PermissionProviderFactory implements PermissionProvider
 
     protected function addRoleToGroupInner()
     {
-        if ($this->group && $this->permissionRole instanceof PermissionRole) {
+        if ($this->group instanceof Group && $this->permissionRole instanceof PermissionRole) {
             $count = (int) DB::query(
                 'SELECT COUNT(*)
                 FROM Group_Roles
@@ -708,7 +711,7 @@ class PermissionProviderFactory implements PermissionProvider
 
     protected function copyFromMember()
     {
-        if ($this->member && $this->member instanceof Member) {
+        if ($this->member instanceof Member && $this->member instanceof Member) {
             if ('' === $this->email) {
                 $this->email = $this->member->Email;
             }
