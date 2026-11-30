@@ -23,8 +23,7 @@ class GenericCanMethodExtension extends Extension
             return true;
         }
         $extendedMethodName = 'can'.$methodName . 'Extended';
-        $outcome = $owner->hasMethod($extendedMethodName) ? $owner->$extendedMethodName() : null;
-        return $outcome;
+        return $owner->hasMethod($extendedMethodName) ? $owner->$extendedMethodName() : null;
     }
 
     public function canCreate($member = null, $context = [])
