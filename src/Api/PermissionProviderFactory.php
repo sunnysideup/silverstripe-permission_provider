@@ -480,7 +480,7 @@ class PermissionProviderFactory implements PermissionProvider
                 $realMembers = $this->group->Members();
                 foreach ($doubleGroups as $doubleGroup) {
                     $wrongGroupMemberIds = $doubleGroup->Members()->columnUnique();
-                    $this->showDebugMessage('adding members to right group ' . print_r($wrongGroupMemberIds), 'created');
+                    $this->showDebugMessage('adding members to right group ' . print_r($wrongGroupMemberIds, true), 'created');
                     $realMembers->addMany($wrongGroupMemberIds);
                     $doubleGroup->Members()->removeAll();
                     $this->showDebugMessage('deleting double group with code: ' . $doubleGroup->Code, 'deleted');
@@ -505,10 +505,11 @@ class PermissionProviderFactory implements PermissionProvider
     {
         $this->showDebugMessage('=== ' . __FUNCTION__ . ' ===');
         if ('' !== $this->getPermissionCode()) {
-            $permissionCodeCount = (int) DB::query(
-                "SELECT COUNT(*)
-                FROM \"Permission\"
-                WHERE \"GroupID\" = '" . $this->group->ID . "' AND \"Code\" LIKE '" . $this->getPermissionCode() . "'"
+            $permissionCodeCount = (int) DB::prepared_query(
+                'SELECT COUNT(*)
+                FROM "Permission"
+                WHERE "GroupID" = ? AND "Code" LIKE ?',
+                [(int) $this->group->ID, $this->getPermissionCode()]
             )->value();
             if (0 === $permissionCodeCount) {
                 $this->showDebugMessage('granting ' . $this->groupName . sprintf(' permission code %s ', $this->getPermissionCode()), 'created');
@@ -676,7 +677,7 @@ class PermissionProviderFactory implements PermissionProvider
             $count = (int) DB::query(
                 'SELECT COUNT(*)
                 FROM Group_Roles
-                WHERE GroupID = ' . $this->group->ID . ' AND PermissionRoleID = ' . $this->permissionRole->ID
+                WHERE GroupID = ' . (int) $this->group->ID . ' AND PermissionRoleID = ' . (int) $this->permissionRole->ID
             )->value();
             if (0 === $count) {
                 $this->showDebugMessage('ADDING ' . $this->permissionRole->Title . ' permission role  to ' . $this->group->Title . ' group', 'created');
